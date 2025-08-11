@@ -20,3 +20,4 @@ this project frontend has html,css,js
 backend is of course python
 run app.py fileit will take care of everything
 just click the link in the output terminal (in context of vs code)
+model used:yolov11
