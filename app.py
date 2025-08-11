@@ -4,7 +4,11 @@ import os
 import cv2
 
 app = Flask(__name__)
-model = YOLO('./model/best.pt')  # Replace with your model path
+script_dir = os.path.dirname(os.path.abspath(__file__))
+
+model_path = os.path.join(script_dir, 'model', 'best.pt')
+
+model = YOLO(model_path)
 
 UPLOAD_FOLDER = 'uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -25,7 +29,6 @@ def predict():
         results = model(file_path)
         first_result = results[0]
         
-        # Process image and draw bounding boxes
         img = cv2.imread(file_path)
         if img is None:
             raise ValueError("Error reading uploaded image.")
